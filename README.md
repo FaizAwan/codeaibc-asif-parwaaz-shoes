@@ -1,4 +1,4 @@
-# parwaaz-shoes
+# PARWAAZ Shoes
 
 Built by **Asif** with CodeAIBC Studio.
 

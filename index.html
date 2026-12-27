@@ -9,6 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="__IMG0__" fetchpriority="high">
+<link rel="preload" as="image" href="__IMG1__">
+<link rel="preload" as="image" href="__IMG2__">
+<link rel="preload" as="image" href="__IMG3__">
+<link rel="preload" as="image" href="__IMG4__">
+<link rel="preload" as="image" href="__IMG5__">
+<link rel="preload" as="image" href="__IMG6__">
+<link rel="preload" as="image" href="__IMG7__">
 <style>
 :root{
   --black:#060606; --ink:#0b0b0b; --panel:#111; --line:rgba(255,255,255,.14);
@@ -20,7 +28,7 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{overflow-x:clip}
 body{background:var(--black);color:var(--white);font-family:'Archivo',system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 button{font-family:inherit;cursor:pointer;min-height:44px}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--volt);color:#000}
@@ -47,9 +55,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:150;display:flex;align-items:center;
 .hero-word span{display:inline-block;will-change:transform,opacity}
 .hero-run{position:absolute;top:50%;left:50%;transform:translate(-50%,38%);font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:clamp(70px,17vw,270px);line-height:.85;color:transparent;-webkit-text-stroke:2px rgba(215,255,0,.55);white-space:nowrap;z-index:1;letter-spacing:.04em}
 .shoe-parallax{position:absolute;inset:0;display:grid;place-items:center;z-index:3;transform-style:preserve-3d}
-.hero-shoe{width:min(90vw,900px);will-change:transform,filter;transform-origin:32% 74%;
-  -webkit-mask-image:radial-gradient(ellipse 69% 59% at 50% 50%,black 44%,transparent 71%);
-          mask-image:radial-gradient(ellipse 69% 59% at 50% 50%,black 44%,transparent 71%);
+.hero-shoe{width:min(90vw,920px);aspect-ratio:1500/987;object-fit:contain;will-change:transform,filter;transform-origin:32% 74%;
   filter:drop-shadow(0 50px 70px rgba(0,0,0,.75))}
 .hero-sole{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;opacity:0;visibility:hidden;will-change:transform,opacity}
 .hero-shade{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 62%,rgba(0,0,0,.72));pointer-events:none}
@@ -92,9 +98,7 @@ section{position:relative}
 .stage{position:relative;border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:520px;display:grid;place-items:center;background:radial-gradient(ellipse 70% 55% at 50% 55%,rgba(215,255,0,.22),transparent 70%),#0a0a0a;transition:background .7s;touch-action:pan-y;cursor:grab}
 .stage:active{cursor:grabbing}
 .stage-word{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:clamp(80px,13vw,200px);line-height:.85;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.28);white-space:nowrap;pointer-events:none;transition:.4s}
-.stage-shoe{width:92%;max-width:760px;will-change:transform,filter;pointer-events:none;
-  -webkit-mask-image:radial-gradient(ellipse 74% 66% at 50% 50%,black 52%,transparent 76%);
-          mask-image:radial-gradient(ellipse 74% 66% at 50% 50%,black 52%,transparent 76%);
+.stage-shoe{width:94%;max-width:780px;max-height:84%;aspect-ratio:1500/987;object-fit:contain;will-change:transform,filter;pointer-events:none;
   filter:drop-shadow(0 44px 55px rgba(0,0,0,.7))}
 .stage-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.55);white-space:nowrap}
 .stage-badge{position:absolute;top:18px;left:18px;background:var(--accent);color:#000;font-weight:900;font-size:11px;letter-spacing:.18em;padding:8px 14px;border-radius:999px;text-transform:uppercase;transition:background .4s}
@@ -136,12 +140,9 @@ section{position:relative}
 .journey-track:active{cursor:grabbing}
 .j-panel{width:100vw;height:100%;position:relative;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
 .j-word{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:clamp(110px,26vw,420px);line-height:.85;color:rgba(255,255,255,.14);white-space:nowrap;pointer-events:none}
-.j-shoe{width:min(88vw,900px);aspect-ratio:16/10;position:relative;z-index:2;
-  -webkit-mask-image:radial-gradient(ellipse 74% 68% at 50% 50%,black 50%,transparent 75%);
-          mask-image:radial-gradient(ellipse 74% 68% at 50% 50%,black 50%,transparent 75%);
+.j-shoe{width:min(90vw,900px);aspect-ratio:16/10;position:relative;z-index:2;
   filter:drop-shadow(0 50px 60px rgba(0,0,0,.7))}
-.j-shoe .crop{position:absolute;inset:0;background-image:url(__IMG0__);background-size:200% 200%}
-.j-shoe img{width:100%;height:100%;object-fit:cover}
+.j-shoe img{width:100%;height:100%;object-fit:contain}
 .j-meta{position:absolute;left:clamp(18px,4vw,48px);bottom:clamp(70px,11vh,110px);z-index:3}
 .j-meta .kicker{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;opacity:.75}
 .j-meta h3{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:clamp(40px,6.5vw,84px);line-height:.95;text-transform:uppercase}
@@ -159,13 +160,8 @@ section{position:relative}
 .rack:active{cursor:grabbing}
 .card{flex:0 0 min(320px,80vw);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .35s,border-color .35s;transform-style:preserve-3d}
 .card:hover{transform:translateY(-8px) rotate(-.6deg);border-color:rgba(215,255,0,.55)}
-.card-img{height:230px;position:relative;overflow:hidden;background:#0a0a0a}
-.card-img .crop{position:absolute;inset:-12% 0;background-image:url(__IMG0__);background-size:200% 200%;
-  -webkit-mask-image:radial-gradient(ellipse 80% 78% at 50% 50%,black 55%,transparent 82%);
-          mask-image:radial-gradient(ellipse 80% 78% at 50% 50%,black 55%,transparent 82%)}
-.card-img img{width:100%;height:100%;object-fit:cover;
-  -webkit-mask-image:radial-gradient(ellipse 80% 78% at 50% 50%,black 55%,transparent 82%);
-          mask-image:radial-gradient(ellipse 80% 78% at 50% 50%,black 55%,transparent 82%)}
+.card-img{height:230px;position:relative;overflow:hidden;background:radial-gradient(ellipse 72% 60% at 50% 56%,rgba(215,255,0,.13),transparent 72%),#0a0a0a}
+.card-img img{width:100%;height:100%;object-fit:contain;padding:20px 22px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.65))}
 .card-tag{position:absolute;top:14px;left:14px;z-index:2;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
 .card-body{padding:18px 20px 20px}
 .card-body .cat{font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
@@ -185,9 +181,9 @@ section{position:relative}
 .tech-head h2{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:clamp(42px,8vw,110px);line-height:.92;text-transform:uppercase}
 .tech-head h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--volt)}
 .layers{position:relative;width:min(92vw,900px);aspect-ratio:16/10;margin-top:15vh}
-.layer{position:absolute;inset:0;background-image:url(__IMG1__);background-size:cover;background-position:center;will-change:transform;
-  -webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
-          mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent)}
+.layer{position:absolute;inset:0;background-image:url(__IMG5__);background-size:cover;background-position:center;will-change:transform;
+  -webkit-mask-image:linear-gradient(90deg,transparent,black 3%,black 97%,transparent);
+          mask-image:linear-gradient(90deg,transparent,black 3%,black 97%,transparent)}
 .layer-label{position:absolute;right:1%;z-index:6;display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);padding:9px 14px 9px 10px;border-radius:999px;border:1px solid rgba(215,255,0,.35);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:0;white-space:nowrap}
 .layer-label::before{content:"";width:44px;height:2px;background:var(--volt)}
 .layer-label b{color:var(--volt);font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:16px;letter-spacing:.05em}
@@ -206,6 +202,8 @@ section{position:relative}
 .g-item{flex:0 0 min(520px,86vw);scroll-snap-align:start;border-radius:24px;overflow:hidden;position:relative;border:1px solid var(--line)}
 .g-item img{width:100%;height:360px;object-fit:cover;transition:transform .6s}
 .g-item:hover img{transform:scale(1.06)}
+.g-item.shoe-shot{background:radial-gradient(ellipse 70% 58% at 50% 52%,rgba(215,255,0,.24),transparent 72%),#070707}
+.g-item.shoe-shot img{object-fit:contain;padding:34px 30px 54px}
 .g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.03em}
 .g-item figcaption small{display:block;font-family:'Archivo';font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--volt);margin-bottom:4px}
 
@@ -241,8 +239,7 @@ footer nav2{display:block}
 .cart-empty .big{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:34px;color:#fff;text-transform:uppercase;display:block;margin-bottom:8px}
 .cart-item{display:flex;gap:14px;border:1px solid var(--line);border-radius:18px;padding:12px;background:#161616}
 .cart-thumb{width:92px;height:78px;border-radius:12px;overflow:hidden;flex-shrink:0;background:#000;position:relative}
-.cart-thumb img{width:100%;height:100%;object-fit:cover}
-.cart-thumb .crop{position:absolute;inset:0;background-image:url(__IMG0__);background-size:200% 200%}
+.cart-thumb img{width:100%;height:100%;object-fit:contain;padding:7px}
 .cart-info{flex:1;min-width:0}
 .cart-info h4{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:17px;text-transform:uppercase;line-height:1.05}
 .cart-info .meta{color:var(--muted);font-size:12.5px;margin:4px 0 8px;font-weight:600}
@@ -274,7 +271,7 @@ footer nav2{display:block}
   /* hero: shoe closer & bigger, word fits, shorter scrub for thumbs */
   .hero-wrap{height:400vh;height:400svh}
   .hero-grid{background-size:48px 48px}
-  .hero-shoe{width:134vw;max-width:none}
+  .hero-shoe{width:92vw;max-width:none}
   .shoe-parallax{padding-bottom:17svh}
   .hero-word{font-size:17.5vw;top:54.5%}
   .hero-run{font-size:16.5vw;top:54.5%}
@@ -294,7 +291,7 @@ footer nav2{display:block}
 
   /* studio: zoomed shoe, 44px+ targets, 3-col sizes */
   .stage{min-height:340px;border-radius:22px}
-  .stage-shoe{width:114%}
+  .stage-shoe{width:97%}
   .stage-word{font-size:18vw}
   .stage-badge{top:14px;left:14px}
   .panel{padding:22px 18px;border-radius:22px}
@@ -314,7 +311,7 @@ footer nav2{display:block}
   /* journey: shoe fills frame, word fits */
   .journey-wrap{height:330vh;height:330svh}
   .j-word{font-size:23.5vw;top:44%}
-  .j-shoe{width:118vw}
+  .j-shoe{width:97vw}
   .j-meta{left:18px;right:18px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .j-meta h3{font-size:11vw}
   .j-meta .jp{font-size:16px}
@@ -401,9 +398,9 @@ footer nav2{display:block}
     <div class="hero-run" id="heroRun" aria-hidden="true">RUN</div>
     <div id="fxLayer"></div>
     <div class="shoe-parallax" id="shoeParallax">
-      <img class="hero-shoe" id="heroShoe" src="__IMG2__" alt="PARWAAZ Velocity X1 volt running shoe floating in mid-air">
+      <img class="hero-shoe" id="heroShoe" src="__IMG0__" loading="eager" fetchpriority="high" decoding="async" alt="PARWAAZ Velocity X1 volt running shoe floating in mid-air">
     </div>
-    <img class="hero-sole" id="heroSole" src="__IMG1__" alt="Extreme close-up of PARWAAZ AirCore cushioning pods in the sole">
+    <img class="hero-sole" id="heroSole" src="__IMG5__" loading="eager" decoding="async" alt="Extreme close-up of PARWAAZ AirCore cushioning pods in the sole">
     <div class="hero-shade"></div>
 
     <div class="hero-cap" id="cap1">
@@ -417,7 +414,7 @@ footer nav2{display:block}
       <p>Pressurized air pods har landing ko agle step ki taqat mein badal dete hain.</p>
     </div>
 
-    <div class="hero-final" id="heroFinal">
+    <div class="hero-final" id="heroFinal" inert>
       <h2>Bhago. <em>Uro.</em> Jeeto.</h2>
       <button class="cta" id="shopCta">Shop the drop ↓</button>
     </div>
@@ -440,7 +437,7 @@ footer nav2{display:block}
       <div class="stage" id="stage">
         <div class="stage-badge" id="stageBadge">Volt Strike</div>
         <div class="stage-word" id="stageWord">VOLT</div>
-        <img class="stage-shoe" id="stageShoe" src="__IMG2__" alt="PARWAAZ Velocity X1 in selected colorway" draggable="false">
+        <img class="stage-shoe" id="stageShoe" src="__IMG0__" loading="eager" decoding="async" alt="PARWAAZ Velocity X1 in selected colorway" draggable="false">
         <div class="stage-hint">← Drag to rotate →</div>
       </div>
       <div class="panel">
@@ -480,25 +477,25 @@ footer nav2{display:block}
     <div class="journey-track" id="jTrack">
       <div class="j-panel" style="background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(215,255,0,.26),transparent 70%),#070707">
         <div class="j-word">SPEED</div>
-        <div class="j-shoe"><div class="crop" style="background-position:0% 0%"></div></div>
+        <div class="j-shoe"><img src="__IMG1__" loading="eager" decoding="async" alt="PARWAAZ Aero Glide volt running shoe"></div>
         <div class="j-num">01 / 04</div>
         <div class="j-meta"><div class="kicker">Running</div><h3>Aero Glide</h3><div class="jp">PKR 19,999 <small>· demo</small></div></div>
       </div>
       <div class="j-panel" style="background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(47,107,255,.30),transparent 70%),#06070c">
         <div class="j-word">AIR</div>
-        <div class="j-shoe"><img src="__IMG2__" alt="PARWAAZ Velocity X1 with AirCore cushioning" style="filter:hue-rotate(145deg) saturate(1.3)"></div>
+        <div class="j-shoe"><img src="__IMG0__" loading="eager" decoding="async" alt="PARWAAZ Velocity X1 Royal with AirCore cushioning" style="filter:hue-rotate(145deg) saturate(1.3)"></div>
         <div class="j-num">02 / 04</div>
         <div class="j-meta"><div class="kicker">AirCore™ Series</div><h3>Velocity X1 Royal</h3><div class="jp">PKR 24,999 <small>· demo</small></div></div>
       </div>
       <div class="j-panel" style="background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(255,255,255,.20),transparent 70%),#0a0a0a">
         <div class="j-word">STREET</div>
-        <div class="j-shoe"><div class="crop" style="background-position:0% 100%"></div></div>
+        <div class="j-shoe"><img src="__IMG3__" loading="eager" decoding="async" alt="PARWAAZ Street Classic white lifestyle sneaker"></div>
         <div class="j-num">03 / 04</div>
         <div class="j-meta"><div class="kicker">Lifestyle</div><h3>Street Classic</h3><div class="jp">PKR 14,999 <small>· demo</small></div></div>
       </div>
       <div class="j-panel" style="background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(255,106,0,.30),transparent 70%),#0c0705">
         <div class="j-word">TRAIL</div>
-        <div class="j-shoe"><div class="crop" style="background-position:100% 100%"></div></div>
+        <div class="j-shoe"><img src="__IMG4__" loading="eager" decoding="async" alt="PARWAAZ Trail Beast orange trail shoe"></div>
         <div class="j-num">04 / 04</div>
         <div class="j-meta"><div class="kicker">Trail / Training</div><h3>Trail Beast</h3><div class="jp">PKR 21,499 <small>· demo</small></div></div>
       </div>
@@ -542,7 +539,7 @@ footer nav2{display:block}
 
 <!-- ============ ATHLETE BAND ============ -->
 <div class="band" id="band">
-  <img id="bandImg" src="__IMG3__" alt="Athlete exploding off the starting blocks in PARWAAZ volt shoes">
+  <img id="bandImg" src="__IMG6__" loading="eager" decoding="async" alt="Athlete exploding off the starting blocks in PARWAAZ volt shoes">
   <div class="band-text">
     <div class="kicker">Race Night · Karachi to the World</div>
     <h2>Rukna<br><em>mana hai.</em></h2>
@@ -557,10 +554,10 @@ footer nav2{display:block}
       <p>Drag karke dekho — product, cushioning aur race night, sab ek hi strip mein.</p>
     </div>
     <div class="gallery" id="galleryStrip">
-      <figure class="g-item"><img src="__IMG3__" alt="Sprinter launching off starting blocks at night"><figcaption><small>Race Night</small>Blocks se blast</figcaption></figure>
-      <figure class="g-item"><img src="__IMG1__" alt="Macro shot of AirCore cushioning pods"><figcaption><small>AirCore™</small>Bounce, qareeb se</figcaption></figure>
-      <figure class="g-item"><img src="__IMG2__" alt="Velocity X1 volt shoe floating on black"><figcaption><small>Velocity X1</small>Volt Strike</figcaption></figure>
-      <figure class="g-item"><img src="__IMG0__" alt="Four PARWAAZ models: running, basketball, lifestyle and trail"><figcaption><small>The Lineup</small>Har game, ek brand</figcaption></figure>
+      <figure class="g-item"><img src="__IMG6__" loading="eager" decoding="async" alt="Sprinter launching off starting blocks at night"><figcaption><small>Race Night</small>Blocks se blast</figcaption></figure>
+      <figure class="g-item"><img src="__IMG5__" loading="eager" decoding="async" alt="Macro shot of AirCore cushioning pods"><figcaption><small>AirCore™</small>Bounce, qareeb se</figcaption></figure>
+      <figure class="g-item shoe-shot"><img src="__IMG0__" loading="eager" decoding="async" alt="Velocity X1 volt shoe floating in mid-air"><figcaption><small>Velocity X1</small>Volt Strike</figcaption></figure>
+      <figure class="g-item"><img src="__IMG7__" loading="eager" decoding="async" alt="Four PARWAAZ models: running, basketball, lifestyle and trail"><figcaption><small>The Lineup</small>Har game, ek brand</figcaption></figure>
     </div>
     <div class="rack-hint">← Drag →</div>
   </div>
@@ -612,6 +609,25 @@ function lerp(a,b,t){ return a+(b-a)*t; }
 function easeOut(t){ return 1-Math.pow(1-t,3); }
 function easeIn(t){ return t*t; }
 
+/* ---------- every picture loads: preload, decode, retry ---------- */
+["__IMG0__","__IMG1__","__IMG2__",
+ "__IMG3__","__IMG4__","__IMG5__",
+ "__IMG6__","__IMG7__"].forEach(function(src){
+  var im=new Image(); im.decoding="async"; im.src=src;
+  if(im.decode) im.decode().catch(function(){});
+});
+document.addEventListener("error",function(e){
+  var t=e.target;
+  if(!t||t.tagName!=="IMG") return;
+  var n=+(t.getAttribute("data-retry")||0);
+  if(n>=4) return;
+  t.setAttribute("data-retry",String(n+1));
+  var base=t.getAttribute("data-src")||(t.getAttribute("src")||"").split("?")[0];
+  if(!base) return;
+  t.setAttribute("data-src",base);
+  setTimeout(function(){ t.src=base+"?retry="+(n+1); },300*(n+1));
+},true);
+
 /* ---------- marquee ---------- */
 var phrase = "Bhago ✦ Uro ✦ Jeeto ✦ PARWAAZ/// ✦ ";
 document.getElementById("marqueeTrack").innerHTML =
@@ -660,73 +676,74 @@ function progressFromRect(r){
   return clamp(-r.top/total,0,1);
 }
 function wrapProgress(wrap){ return progressFromRect(wrap.getBoundingClientRect()); }
+function keyLerp(keys,p){
+  var i=0;
+  while(i<keys.length-2 && p>keys[i+1][0]) i++;
+  var a=keys[i], b=keys[i+1], t=seg(p,a[0],b[0]), out=[];
+  for(var k=1;k<a.length;k++) out.push(lerp(a[k],b[k],t));
+  return out;
+}
 function glowColor(p){
-  /* volt -> crimson -> royal -> volt */
-  var stops=[[215,255,0],[255,42,60],[47,107,255],[215,255,0]];
-  var pts=[0,.17,.34,1], idx=0;
-  while(idx<2 && p>pts[idx+1]) idx++;
-  if(p>.7){ idx=2; }
-  var t = p>.7 ? seg(p,.7,.94) : seg(p,pts[idx],pts[idx+1]);
-  var a=stops[idx], b=stops[idx+1];
-  var r=Math.round(lerp(a[0],b[0],t)), g=Math.round(lerp(a[1],b[1],t)), bl=Math.round(lerp(a[2],b[2],t));
+  /* volt -> crimson -> royal -> stealth -> volt */
+  var c=keyLerp([[0,215,255,0],[.13,255,42,60],[.26,47,107,255],[.40,215,215,220],[.74,215,215,220],[.92,215,255,0],[1,215,255,0]],p);
+  var r=Math.round(c[0]), g=Math.round(c[1]), bl=Math.round(c[2]);
   return "radial-gradient(ellipse 62% 48% at 50% 52%, rgba("+r+","+g+","+bl+",.36), rgba("+r+","+g+","+bl+",.07) 45%, transparent 70%)";
 }
 function shoeFilter(p){
-  var hue,sat;
-  if(p<.17){ var t=seg(p,0,.17); hue=lerp(0,-75,t); sat=lerp(1,1.45,t); }
-  else if(p<.7){ var t2=seg(p,.17,.34); hue=lerp(-75,145,t2); sat=lerp(1.45,1.3,t2); }
-  else { var t3=seg(p,.7,.94); hue=lerp(145,0,t3); sat=lerp(1.3,1,t3); }
-  return "hue-rotate("+Math.round(hue)+"deg) saturate("+(Math.round(sat*100)/100)+") drop-shadow(0 50px 70px rgba(0,0,0,.75))";
+  /* [p, hue, saturate, grayscale, brightness] — all four colorways */
+  var f=keyLerp([[0,0,1,0,1],[.13,-75,1.45,0,1],[.26,145,1.3,0,1],[.40,145,1.05,1,.85],[.74,145,1.05,1,.85],[.92,0,1,0,1],[1,0,1,0,1]],p);
+  return "hue-rotate("+Math.round(f[0])+"deg) saturate("+(Math.round(f[1]*100)/100)+") grayscale("+(Math.round(f[2]*100)/100)+") brightness("+(Math.round(f[3]*100)/100)+") drop-shadow(0 50px 70px rgba(0,0,0,.75))";
 }
 function renderHero(p){
   var vw=window.innerWidth/100, vh=window.innerHeight/100;
   var rot,scale,x,y;
-  if(p<.34){
-    var t=easeOut(seg(p,0,.34));
-    rot=lerp(-9,7,t); scale=lerp(1,1.22,t); x=0; y=lerp(0,-14,t);
-  }else if(p<.70){
-    var t2=easeIn(seg(p,.34,.60));
-    rot=lerp(7,2,t2); scale=lerp(1.22,3.4,t2); x=lerp(0,-9*vw,t2); y=lerp(-14,13*vh,t2);
+  if(p<.40){
+    var t=easeOut(seg(p,0,.40));
+    rot=lerp(-9,7,t); scale=lerp(1,1.05,t); x=0; y=lerp(0,-14,t);
+  }else if(p<.68){
+    var t2=easeIn(seg(p,.40,.64));
+    rot=lerp(7,2,t2); scale=lerp(1.05,3.4,t2); x=lerp(0,-9*vw,t2); y=lerp(-14,13*vh,t2);
   }else{
-    var t3=easeOut(seg(p,.70,.94));
+    var t3=easeOut(seg(p,.68,.94));
     rot=lerp(2,-13,t3); scale=lerp(3.4,.94,t3); x=lerp(-9*vw,0,t3); y=lerp(13*vh,-13*vh,t3);
   }
   heroShoe.style.transform="translate("+x+"px,"+y+"px) rotate("+rot+"deg) scale("+scale+")";
-  heroShoe.style.opacity=String(1-seg(p,.50,.56)+seg(p,.74,.82));
+  heroShoe.style.opacity=String(1-seg(p,.54,.60)+seg(p,.78,.86));
   heroShoe.style.filter=shoeFilter(p);
   heroGlow.style.background=glowColor(p);
 
-  var split=easeOut(seg(p,0,.34));
+  var split=easeOut(seg(p,0,.40));
   wL.style.transform="translateX("+(-72*split)+"%) scale("+(1+1.1*split)+")";
   wR.style.transform="translateX("+(72*split)+"%) scale("+(1+1.1*split)+")";
   wL.style.opacity=wR.style.opacity=String(1-split);
   heroRun.style.transform="translate(-50%,38%) scale("+(1+1.6*split)+")";
-  heroRun.style.opacity=String(1-seg(p,0,.3));
+  heroRun.style.opacity=String(1-seg(p,0,.34));
 
-  var fxAmt=seg(p,0,.2)*(1-seg(p,.4,.54));
-  speedlines.forEach(function(l){ l.style.opacity=String(.85*fxAmt); l.style.transform="translateX("+(l._dx*seg(p,0,.34))+"px)"; });
-  particles.forEach(function(pt){ pt.style.opacity=String(.9*fxAmt); pt.style.transform="translate("+(pt._dx*seg(p,0,.34))+"px,"+(pt._dy*seg(p,0,.34))+"px) scale("+(1+1.4*seg(p,0,.34))+")"; });
+  var fxAmt=seg(p,0,.18)*(1-seg(p,.44,.56));
+  speedlines.forEach(function(l){ l.style.opacity=String(.85*fxAmt); l.style.transform="translateX("+(l._dx*seg(p,0,.40))+"px)"; });
+  particles.forEach(function(pt){ pt.style.opacity=String(.9*fxAmt); pt.style.transform="translate("+(pt._dx*seg(p,0,.40))+"px,"+(pt._dy*seg(p,0,.40))+"px) scale("+(1+1.4*seg(p,0,.40))+")"; });
 
-  var c1=1-seg(p,.24,.34);
+  var c1=1-seg(p,.30,.40);
   cap1.style.opacity=String(c1); cap1.style.visibility=c1>0?"visible":"hidden";
   cap1.style.transform="translateY("+(-40*(1-c1))+"px)";
-  var c2=seg(p,.50,.56)*(1-seg(p,.68,.74));
+  var c2=seg(p,.54,.60)*(1-seg(p,.72,.78));
   cap2.style.opacity=String(c2); cap2.style.visibility=c2>0?"visible":"hidden";
-  cap2.style.transform="translateY("+(30*(1-seg(p,.52,.60))-40*seg(p,.68,.76))+"px)";
+  cap2.style.transform="translateY("+(30*(1-seg(p,.56,.64))-40*seg(p,.72,.80))+"px)";
 
-  var sole=seg(p,.50,.56)*(1-seg(p,.74,.82));
+  var sole=seg(p,.54,.60)*(1-seg(p,.78,.86));
   heroSole.style.opacity=String(sole);
   heroSole.style.visibility=sole>0?"visible":"hidden";
-  heroSole.style.transform="scale("+lerp(1.45,1,seg(p,.46,.62))+")";
+  heroSole.style.transform="scale("+lerp(1.45,1,seg(p,.50,.66))+")";
 
-  var fin=seg(p,.84,.96);
+  var fin=seg(p,.86,.97);
   heroFinal.style.opacity=String(fin);
   heroFinal.style.visibility=fin>0?"visible":"hidden";
   heroFinal.style.transform="translateY("+(36*(1-fin))+"px)";
   heroFinal.style.pointerEvents=fin>.6?"auto":"none";
+  if(fin>.6) heroFinal.removeAttribute("inert"); else heroFinal.setAttribute("inert","");
 
   scrollHint.style.opacity=String(1-seg(p,0,.06));
-  var ph = p<.34?["01","THE SHOE"]:(p<.68?["02","THE DIVE"]:["03","THE LANDING"]);
+  var ph = p<.40?["01","THE SHOE"]:(p<.70?["02","THE DIVE"]:["03","THE LANDING"]);
   if(phaseNum.textContent!==ph[0]){ phaseNum.textContent=ph[0]; phaseName.textContent=ph[1]; }
 }
 var spread=[-118,-40,40,118];
@@ -772,7 +789,7 @@ if(reduced){
   techWrap.style.height="auto";
   document.querySelector(".tech").style.position="static";
   document.querySelector(".tech").style.minHeight="80svh";
-  heroFinal.style.opacity=1; heroFinal.style.visibility="visible"; heroFinal.style.pointerEvents="auto";
+  heroFinal.style.opacity=1; heroFinal.style.visibility="visible"; heroFinal.style.pointerEvents="auto"; heroFinal.removeAttribute("inert");
   cap1.style.display="none";
   layerLabels.forEach(function(l){l.style.opacity=1;});
 }else{
@@ -794,10 +811,17 @@ if(reduced){
     parallax.style.transform="rotateY("+(dx*12)+"deg) rotateX("+(-dy*8)+"deg) translate("+(dx*24)+"px,"+(dy*16)+"px)";
   });
   /* reveals */
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
-  },{threshold:.15});
-  document.querySelectorAll(".reveal").forEach(function(elm){ elm.classList.add("pre"); io.observe(elm); });
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    },{threshold:.05});
+    document.querySelectorAll(".reveal").forEach(function(elm){ elm.classList.add("pre"); io.observe(elm); });
+    setTimeout(function(){
+      document.querySelectorAll(".reveal.pre:not(.in)").forEach(function(elm){
+        if(elm.getBoundingClientRect().top<window.innerHeight) elm.classList.add("in");
+      });
+    },2500);
+  }
 }
 document.getElementById("shopCta").addEventListener("click",function(){
   document.getElementById("studio").scrollIntoView({behavior:reduced?"auto":"smooth"});
@@ -929,14 +953,14 @@ document.getElementById("qtyPlus").addEventListener("click",function(){ qty=Math
 
 /* ---------- COLLECTION ---------- */
 var products=[
-  {name:"Velocity X1 Volt", cat:"Running",    price:24999, img:"hero", filter:"", pos:""},
-  {name:"Velocity X1 Crimson",cat:"Running",  price:24999, img:"hero", filter:"hue-rotate(-75deg) saturate(1.45)", pos:""},
-  {name:"Aero Glide",       cat:"Running",    price:19999, img:"grid", filter:"", pos:"0% 0%"},
-  {name:"Court Dominator",  cat:"Basketball", price:22999, img:"grid", filter:"", pos:"100% 0%"},
-  {name:"Street Classic",   cat:"Lifestyle",  price:14999, img:"grid", filter:"", pos:"0% 100%"},
-  {name:"Trail Beast",      cat:"Training",   price:21499, img:"grid", filter:"", pos:"100% 100%"},
-  {name:"Velocity X1 Royal",cat:"Running",    price:24999, img:"hero", filter:"hue-rotate(145deg) saturate(1.3)", pos:""},
-  {name:"Stealth Runner",   cat:"Lifestyle",  price:18999, img:"hero", filter:"grayscale(1) contrast(1.12) brightness(.82)", pos:""}
+  {name:"Velocity X1 Volt", cat:"Running",    price:24999, img:"__IMG0__",   filter:""},
+  {name:"Velocity X1 Crimson",cat:"Running",  price:24999, img:"__IMG0__",   filter:"hue-rotate(-75deg) saturate(1.45)"},
+  {name:"Aero Glide",       cat:"Running",    price:19999, img:"__IMG1__",   filter:""},
+  {name:"Court Dominator",  cat:"Basketball", price:22999, img:"__IMG2__",  filter:""},
+  {name:"Street Classic",   cat:"Lifestyle",  price:14999, img:"__IMG3__", filter:""},
+  {name:"Trail Beast",      cat:"Training",   price:21499, img:"__IMG4__",  filter:""},
+  {name:"Velocity X1 Royal",cat:"Running",    price:24999, img:"__IMG0__",   filter:"hue-rotate(145deg) saturate(1.3)"},
+  {name:"Stealth Runner",   cat:"Lifestyle",  price:18999, img:"__IMG0__",   filter:"grayscale(1) contrast(1.12) brightness(.82)"}
 ];
 var cats=["All","Running","Lifestyle","Basketball","Training"];
 var chipsWrap=document.getElementById("chips"), rack=document.getElementById("rack");
@@ -950,8 +974,7 @@ cats.forEach(function(c,idx){
   chipsWrap.appendChild(b);
 });
 function thumbHTML(p){
-  if(p.img==="grid") return "<div class=\"crop\" style=\"background-position:"+p.pos+";"+(p.filter?"filter:"+p.filter+";":"")+"\"></div>";
-  return "<img src=\"__IMG2__\" alt=\""+p.name+"\" style=\""+(p.filter?"filter:"+p.filter+";":"")+"\">";
+  return "<img src=\""+p.img+"\" alt=\""+p.name+"\" loading=\"eager\" decoding=\"async\" draggable=\"false\" style=\""+(p.filter?"filter:"+p.filter+";":"")+"\">";
 }
 function renderRack(cat){
   rack.innerHTML="";
@@ -963,7 +986,7 @@ function renderRack(cat){
       "<div class=\"card-foot\"><div class=\"cp\">"+PKR(p.price)+"<small>Demo price</small></div>"+
       "<button class=\"quick-add\" aria-label=\"Quick add "+p.name+" to cart\">+</button></div></div>";
     card.querySelector(".quick-add").addEventListener("click",function(){
-      addToCart({name:p.name,size:9,price:p.price,qty:1,img:p.img,filter:p.filter,pos:p.pos});
+      addToCart({name:p.name,size:9,price:p.price,qty:1,img:p.img,filter:p.filter});
     });
     rack.appendChild(card);
     if(!reduced && card.animate){
@@ -1008,9 +1031,7 @@ function renderCart(){
   cartItems.innerHTML="";
   cart.forEach(function(item,idx){
     var row=document.createElement("div"); row.className="cart-item";
-    var thumb = item.img==="grid"
-      ? "<div class=\"crop\" style=\"background-position:"+item.pos+";"+(item.filter?"filter:"+item.filter+";":"")+"\"></div>"
-      : "<img src=\"__IMG2__\" alt=\""+item.name+"\" style=\""+(item.filter?"filter:"+item.filter+";":"")+"\">";
+    var thumb = "<img src=\""+item.img+"\" alt=\""+item.name+"\" loading=\"eager\" decoding=\"async\" style=\""+(item.filter?"filter:"+item.filter+";":"")+"\">";
     row.innerHTML=
       "<div class=\"cart-thumb\">"+thumb+"</div>"+
       "<div class=\"cart-info\"><h4>"+item.name+"</h4><div class=\"meta\">Size UK "+item.size+" · "+PKR(item.price)+" each</div>"+
@@ -1043,7 +1064,7 @@ document.getElementById("addBtn").addEventListener("click",function(){
       sizeWrap.animate([{transform:"translateX(-7px)"},{transform:"translateX(7px)"},{transform:"translateX(0)"}],{duration:320,easing:"ease-out"});
     return;
   }
-  addToCart({name:"Velocity X1 — "+currentCW.name,size:selectedSize,price:24999,qty:qty,img:"hero",filter:currentCW.id==="volt"?"":currentCW.filter,pos:""});
+  addToCart({name:"Velocity X1 — "+currentCW.name,size:selectedSize,price:24999,qty:qty,img:"__IMG0__",filter:currentCW.id==="volt"?"":currentCW.filter});
   openCart();
 });
 
@@ -1082,5 +1103,5 @@ document.getElementById("newsForm").addEventListener("submit",function(e){
 });
 })();
 </script>
-<script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1){el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));}});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+<script src="imgs0.js"></script><script src="imgs1.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
 </html>
